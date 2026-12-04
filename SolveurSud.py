@@ -31,3 +31,13 @@ def solve(g):
             row[r] ^= bit; col[c] ^= bit; box[b] ^= bit
             g[r][c] = 0
         return False
+
+    return g if dfs() else None
+
+if __name__ == "__main__":
+    g = [[int(x) for x in s] for s in (
+        "530070000", "600195000", "098000060", "800060003",
+        "400803001", "700020006", "060000280", "000419005",
+        "000080079")]
+    answer = solve(g)
+    print("\n".join(" ".join(map(str, r)) for r in answer) if answer else "No solution")
