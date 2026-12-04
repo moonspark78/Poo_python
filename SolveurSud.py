@@ -20,3 +20,14 @@ def solve(g):
                     b = (r//3)*3+c//3
                     m = FULL & ~(row[r]|col[c]|box[b])
                     if not m: return False
+                    if best is None or m.bit_count() < best[0]:
+                        best = (m.bit_count(), r, c, b, m)
+        if best is None: return True
+        _, r, c, b, m = best
+        while m:
+            bit = m & -m; m ^= bit; g[r][c] = bit.bit_length()
+            row[r] |= bit; col[c] |= bit; box[b] |= bit
+            if dfs(): return True
+            row[r] ^= bit; col[c] ^= bit; box[b] ^= bit
+            g[r][c] = 0
+        return False
