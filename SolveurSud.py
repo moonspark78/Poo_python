@@ -11,3 +11,8 @@ def solve(g):
                 if row[r]&bit or col[c]&bit or box[b]&bit:
                     return None
                 row[r] |= bit; col[c] |= bit; box[b] |= bit
+                
+    def dfs():
+        best = None
+        for r in range(9):
+            for c in range(9):
