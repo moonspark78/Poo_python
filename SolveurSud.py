@@ -16,3 +16,7 @@ def solve(g):
         best = None
         for r in range(9):
             for c in range(9):
+                if not g[r][c]:
+                    b = (r//3)*3+c//3
+                    m = FULL & ~(row[r]|col[c]|box[b])
+                    if not m: return False
