@@ -10,3 +10,4 @@ def solve(g):
                 b, bit = (r//3)*3+c//3, 1 << (n-1)
                 if row[r]&bit or col[c]&bit or box[b]&bit:
                     return None
+                row[r] |= bit; col[c] |= bit; box[b] |= bit
