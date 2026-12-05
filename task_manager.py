@@ -18,3 +18,11 @@ class Task:
 class TaskManager:
     def __init__(self):
         self.tasks: list[Task] = []
+
+    def add_task(self, title: str, priority: int = 1):
+        if not title.strip():
+            raise ValueError("Task title cannot be empty")
+        self.tasks.append(Task(title, priority))
+
+    def remove_task(self, title: str):
+        self.tasks = [task for task in self.tasks if task.title != title]
