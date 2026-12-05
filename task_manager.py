@@ -14,3 +14,7 @@ class Task:
     def __repr__(self):
         status = "Done" if self.completed else "Pending"
         return f"[{status}] {self.title} (Priority: {self.priority})"
+    
+class TaskManager:
+    def __init__(self):
+        self.tasks: list[Task] = []
