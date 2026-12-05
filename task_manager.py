@@ -10,3 +10,7 @@ class Task:
         
     def complete(self):
         self.completed = True
+
+    def __repr__(self):
+        status = "Done" if self.completed else "Pending"
+        return f"[{status}] {self.title} (Priority: {self.priority})"
