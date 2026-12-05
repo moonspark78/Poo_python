@@ -7,3 +7,6 @@ class Task:
         self.priority = priority
         self.completed = False
         self.created_at = datetime.now()
+        
+    def complete(self):
+        self.completed = True
