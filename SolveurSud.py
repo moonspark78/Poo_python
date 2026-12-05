@@ -40,4 +40,4 @@ if __name__ == "__main__":
         "400803001", "700020006", "060000280", "000419005",
         "000080079")]
     answer = solve(g)
-    print("\n".join(" ".join(map(str, r)) for r in answer) if answer else "No solution")
+    print("\n".join(" ".join(map(str, r)) for r in answer) if answer else "No solution") 
