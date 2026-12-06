@@ -8,3 +8,6 @@ def check_connection(host):
         conn.request("GET", "/")
         response = conn.getresponse()
         print(f"HTTP Status: {response.status}")
+        conn.close()
+    except Exception as error:
+        print(f"Connection error: {error}")
