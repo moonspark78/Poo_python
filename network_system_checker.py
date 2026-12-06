@@ -33,3 +33,4 @@ def main():
     check_connection(hostname)
     print("\n=== Disk Information ===")
     system_info()
+    print("\n=== Completed ===")
