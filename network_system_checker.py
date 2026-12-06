@@ -27,3 +27,6 @@ def system_info():
     
 def main():
     hostname = "example.com"
+    print("=== Network Information ===")
+    get_ip(hostname)
+    print("\n=== HTTP Connection ===")
