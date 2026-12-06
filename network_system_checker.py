@@ -11,3 +11,10 @@ def check_connection(host):
         conn.close()
     except Exception as error:
         print(f"Connection error: {error}")
+        
+def get_ip(host):
+    try:
+        ip = socket.gethostbyname(host)
+        print(f"IP Address: {ip}")
+    except socket.gaierror:
+        print("Unable to resolve hostname")
