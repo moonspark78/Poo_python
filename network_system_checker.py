@@ -30,3 +30,6 @@ def main():
     print("=== Network Information ===")
     get_ip(hostname)
     print("\n=== HTTP Connection ===")
+    check_connection(hostname)
+    print("\n=== Disk Information ===")
+    system_info()
