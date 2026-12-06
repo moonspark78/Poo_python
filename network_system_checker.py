@@ -34,3 +34,6 @@ def main():
     print("\n=== Disk Information ===")
     system_info()
     print("\n=== Completed ===")
+
+if __name__ == "__main__":
+    main()
