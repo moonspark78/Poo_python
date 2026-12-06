@@ -5,3 +5,6 @@ import shutil
 def check_connection(host):
     try:
         conn = http.client.HTTPSConnection(host, timeout=5)
+        conn.request("GET", "/")
+        response = conn.getresponse()
+        print(f"HTTP Status: {response.status}")
