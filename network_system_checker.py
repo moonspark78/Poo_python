@@ -18,3 +18,6 @@ def get_ip(host):
         print(f"IP Address: {ip}")
     except socket.gaierror:
         print("Unable to resolve hostname")
+        
+def system_info():
+    total, used, free = shutil.disk_usage("/")
