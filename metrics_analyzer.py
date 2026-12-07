@@ -16,3 +16,7 @@ def compute_summary(values: List[float]) -> Dict[str, float]:
         "median": round(statistics.median(sorted_vals), 2),
         "stdev": round(statistics.stdev(sorted_vals), 2) if len(sorted_vals) > 1 else 0.0,
     }
+    
+def main() -> None:
+    sample_latencies_ms = [120.5, 98.2, 145.0, 110.8, 210.4, 102.3, 115.6]
+    report = compute_summary(sample_latencies_ms)
