@@ -29,3 +29,6 @@ def main() -> None:
         
     else:
         print("Status: OK - Latency within threshold")
+        
+if __name__ == "__main__":
+    main()
