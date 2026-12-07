@@ -26,3 +26,6 @@ def main() -> None:
     
     if report["mean"] > 130.0:
         print("Status: WARNING - High average latency")
+        
+    else:
+        print("Status: OK - Latency within threshold")
