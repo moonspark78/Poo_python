@@ -20,3 +20,6 @@ def compute_summary(values: List[float]) -> Dict[str, float]:
 def main() -> None:
     sample_latencies_ms = [120.5, 98.2, 145.0, 110.8, 210.4, 102.3, 115.6]
     report = compute_summary(sample_latencies_ms)
+
+    print("=== Latency Metrics Report ===")
+    print(json.dumps(report, indent=4))
