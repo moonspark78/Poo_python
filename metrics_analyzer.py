@@ -23,3 +23,6 @@ def main() -> None:
 
     print("=== Latency Metrics Report ===")
     print(json.dumps(report, indent=4))
+    
+    if report["mean"] > 130.0:
+        print("Status: WARNING - High average latency")
