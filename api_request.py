@@ -39,3 +39,5 @@ def fetch_json(url):
         print("Invalid JSON response")
     except TimeoutError:
         print("Request timed out")
+        
+    return None
