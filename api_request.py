@@ -43,3 +43,4 @@ def fetch_json(url):
     return None
 
 result = fetch_json("https://jsonplaceholder.typicode.com/users")
+if result:
