@@ -37,3 +37,5 @@ def fetch_json(url):
         print(f"Connection Error: {error.reason}")
     except json.JSONDecodeError:
         print("Invalid JSON response")
+    except TimeoutError:
+        print("Request timed out")
