@@ -41,3 +41,5 @@ def fetch_json(url):
         print("Request timed out")
         
     return None
+
+result = fetch_json("https://jsonplaceholder.typicode.com/users")
