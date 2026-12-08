@@ -21,3 +21,6 @@ def fetch_json(url):
             context=context,
             timeout=10
         ) as response:
+            
+            status = response.status
+            content = response.read().decode("utf-8")
