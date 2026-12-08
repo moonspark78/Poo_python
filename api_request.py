@@ -1,3 +1,16 @@
 import json
 import ssl
 import urllib.request
+import urllib.error
+
+def fetch_json(url):
+    context = ssl.create_default_context()
+
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Python-Client/1.0",
+            "Accept": "application/json"
+        },
+        method="GET"
+    )
