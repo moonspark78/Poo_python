@@ -35,3 +35,5 @@ def fetch_json(url):
         print(f"HTTP Error: {error.code}")
     except urllib.error.URLError as error:
         print(f"Connection Error: {error.reason}")
+    except json.JSONDecodeError:
+        print("Invalid JSON response")
