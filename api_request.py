@@ -24,3 +24,6 @@ def fetch_json(url):
             
             status = response.status
             content = response.read().decode("utf-8")
+            
+            if status == 200:
+                data = json.loads(content)
