@@ -14,3 +14,10 @@ def fetch_json(url):
         },
         method="GET"
     )
+
+    try:
+        with urllib.request.urlopen(
+            request,
+            context=context,
+            timeout=10
+        ) as response:
