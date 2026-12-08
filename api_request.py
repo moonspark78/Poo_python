@@ -30,3 +30,6 @@ def fetch_json(url):
                 return data
 
             raise Exception(f"HTTP Error: {status}")
+        
+    except urllib.error.HTTPError as error:
+        print(f"HTTP Error: {error.code}")
