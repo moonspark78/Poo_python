@@ -27,3 +27,6 @@ def fetch_json(url):
             
             if status == 200:
                 data = json.loads(content)
+                return data
+
+            raise Exception(f"HTTP Error: {status}")
