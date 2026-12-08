@@ -44,3 +44,4 @@ def fetch_json(url):
 
 result = fetch_json("https://jsonplaceholder.typicode.com/users")
 if result:
+    print(json.dumps(result, indent=4))
