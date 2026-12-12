@@ -32,3 +32,6 @@ while True:
         messages = [messages[0]] + messages[-10:]
         tokens = response.usage.total_tokens if response.usage else "?"
         print(f"\nLLM ({tokens} tokens) : {reply}\n")
+    except Exception as e:
+        print(f"\nErreur : {e}\n")
+        messages.pop()
