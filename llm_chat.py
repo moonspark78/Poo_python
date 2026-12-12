@@ -27,3 +27,6 @@ while True:
             messages=messages,
             temperature=0.7,
         )
+        reply = response.choices[0].message.content
+        messages.append({"role": "assistant", "content": reply})
+        messages = [messages[0]] + messages[-10:]
