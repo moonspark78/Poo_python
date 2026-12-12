@@ -11,3 +11,4 @@ MODEL = os.getenv("LLM_MODEL", "llama3.2")
 messages = [
     {"role": "system", "content": "Tu es un assistant concis, clair et utile."}
 ]
+print(f"=== Chat LLM ({MODEL}) | Tape 'quitter' pour sortir ===\n")
