@@ -15,3 +15,7 @@ print(f"=== Chat LLM ({MODEL}) | Tape 'quitter' pour sortir ===\n")
 while True:
     user_input = input("Toi : ").strip()
     if not user_input:
+        continue
+    if user_input.lower() in {"quitter", "exit", "quit"}:
+        print("Fin de la session.")
+        break
