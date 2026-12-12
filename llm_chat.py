@@ -19,3 +19,11 @@ while True:
     if user_input.lower() in {"quitter", "exit", "quit"}:
         print("Fin de la session.")
         break
+    messages.append({"role": "user", "content": user_input})
+
+    try:
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=messages,
+            temperature=0.7,
+        )
