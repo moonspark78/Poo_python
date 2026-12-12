@@ -30,3 +30,5 @@ while True:
         reply = response.choices[0].message.content
         messages.append({"role": "assistant", "content": reply})
         messages = [messages[0]] + messages[-10:]
+        tokens = response.usage.total_tokens if response.usage else "?"
+        print(f"\nLLM ({tokens} tokens) : {reply}\n")
