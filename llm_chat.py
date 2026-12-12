@@ -12,3 +12,6 @@ messages = [
     {"role": "system", "content": "Tu es un assistant concis, clair et utile."}
 ]
 print(f"=== Chat LLM ({MODEL}) | Tape 'quitter' pour sortir ===\n")
+while True:
+    user_input = input("Toi : ").strip()
+    if not user_input:
