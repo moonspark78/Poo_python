@@ -7,3 +7,6 @@ class Tokenizer:
 
     def train(self, text):
         # Découper le texte en mots et ponctuation
+        tokens = re.findall(r"\w+|[^\w\s]", text.lower())
+
+        # Créer un vocabulaire unique
