@@ -17,3 +17,17 @@ class Tokenizer:
             token: idx
             for idx, token in enumerate(unique_tokens)
         }
+        self.reverse_vocab = {
+            idx: token
+            for token, idx in self.vocab.items()
+        }
+
+    def encode(self, text):
+        tokens = re.findall(r"\w+|[^\w\s]", text.lower())
+        return [self.vocab[token] for token in tokens]
+
+    def decode(self, ids):
+        return " ".join(
+            self.reverse_vocab[token_id]
+            for token_id in ids
+        )
