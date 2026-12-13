@@ -37,3 +37,9 @@ if __name__ == "__main__":
     text = "Bonjour, je suis un AI Engineer."
 
     tokenizer.train(text)
+    
+    # Texte vers tokens
+    ids = tokenizer.encode(text)
+
+    # Tokens vers texte
+    decoded = tokenizer.decode(ids)
