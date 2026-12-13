@@ -31,3 +31,9 @@ class Tokenizer:
             self.reverse_vocab[token_id]
             for token_id in ids
         )
+if __name__ == "__main__":
+    tokenizer = Tokenizer()
+
+    text = "Bonjour, je suis un AI Engineer."
+
+    tokenizer.train(text)
