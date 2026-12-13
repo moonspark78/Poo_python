@@ -43,3 +43,9 @@ if __name__ == "__main__":
 
     # Tokens vers texte
     decoded = tokenizer.decode(ids)
+    
+    
+    
+    print("Vocabulaire :", tokenizer.vocab)
+    print("Token IDs :", ids)
+    print("Texte décodé :", decoded)
