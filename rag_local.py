@@ -17,3 +17,7 @@ def split_text(text, chunk_size=500):
     ]
 
 chunks = split_text(text)
+
+# 5. Retrieve relevant chunks
+def retrieve(question, k=3):
+    q_vector = model.encode([question])[0]
