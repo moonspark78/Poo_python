@@ -21,3 +21,8 @@ def tokenize(text):
 vocabulary = sorted(set(
     word for doc in documents for word in tokenize(doc)
 ))
+
+
+# 4. Generate simple embeddings (Bag of Words)
+def embed(text):
+    words = tokenize(text)
