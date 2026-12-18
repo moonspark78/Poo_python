@@ -26,3 +26,7 @@ def retrieve(question, k=3):
         np.linalg.norm(chunk_vectors, axis=1)
         * np.linalg.norm(q_vector)
     )
+
+    best_indices = np.argsort(scores)[::-1][:k]
+
+    return [chunks[i] for i in best_indices]
