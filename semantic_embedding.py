@@ -40,3 +40,9 @@ def cosine_similarity(a, b):
 
 # 6. Generate document embeddings
 document_vectors = [embed(doc) for doc in documents]
+
+
+# 7. Semantic search
+def search(query, top_k=3):
+    query_vector = embed(query)
+    scores = []
