@@ -32,3 +32,5 @@ def embed(text):
 # 5. Cosine similarity
 def cosine_similarity(a, b):
     dot = sum(x * y for x, y in zip(a, b))
+    norm_a = math.sqrt(sum(x * x for x in a))
+    norm_b = math.sqrt(sum(y * y for y in b))
