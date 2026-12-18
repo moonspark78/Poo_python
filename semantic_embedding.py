@@ -52,3 +52,10 @@ def search(query, top_k=3):
         scores.append((score, documents[i]))
 
     return sorted(scores, reverse=True)[:top_k]
+
+# 8. Test
+query = "How do neural networks work?"
+
+print(f"\nQuery: {query}\n")
+for score, document in search(query):
+    print(f"Score: {score:.3f} | {document}")
