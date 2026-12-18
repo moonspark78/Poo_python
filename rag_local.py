@@ -57,3 +57,8 @@ def ask_llm(question):
     )
 
     return response.json()["response"]
+
+# 7. Interactive question-answering
+if __name__ == "__main__":
+    while True:
+        question = input("\nAsk a question (or 'exit'): ")
