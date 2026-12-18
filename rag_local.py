@@ -62,3 +62,6 @@ def ask_llm(question):
 if __name__ == "__main__":
     while True:
         question = input("\nAsk a question (or 'exit'): ")
+        
+        if question.lower() == "exit":
+            break
