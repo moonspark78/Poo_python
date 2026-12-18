@@ -46,3 +46,7 @@ document_vectors = [embed(doc) for doc in documents]
 def search(query, top_k=3):
     query_vector = embed(query)
     scores = []
+
+    for i, vector in enumerate(document_vectors):
+        score = cosine_similarity(query_vector, vector)
+        scores.append((score, documents[i]))
