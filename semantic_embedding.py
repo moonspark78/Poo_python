@@ -11,3 +11,7 @@ documents = [
     "Embeddings represent text as numerical vectors",
     "Artificial intelligence can analyze data",
 ]
+
+# 2. Tokenization
+def tokenize(text):
+    return re.findall(r"\b\w+\b", text.lower())
