@@ -50,3 +50,5 @@ def search(query, top_k=3):
     for i, vector in enumerate(document_vectors):
         score = cosine_similarity(query_vector, vector)
         scores.append((score, documents[i]))
+
+    return sorted(scores, reverse=True)[:top_k]
