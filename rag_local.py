@@ -30,3 +30,30 @@ def retrieve(question, k=3):
     best_indices = np.argsort(scores)[::-1][:k]
 
     return [chunks[i] for i in best_indices]
+
+# 6. Generate answer with local LLM
+def ask_llm(question):
+    context = "\n".join(retrieve(question))
+
+    prompt = f"""
+    Answer using only the following context.
+
+    Context:
+    {context}
+
+    Question:
+    {question}
+
+    Answer:
+    """
+
+    response = requests.post(
+        "http://localhost:11434/api/generate",
+        json={
+            "model": "llama3.2",
+            "prompt": prompt,
+            "stream": False
+        }
+    )
+
+    return response.json()["response"]
