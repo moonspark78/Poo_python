@@ -65,3 +65,6 @@ if __name__ == "__main__":
         
         if question.lower() == "exit":
             break
+        
+        answer = ask_llm(question)
+        print("\nAI:", answer)
