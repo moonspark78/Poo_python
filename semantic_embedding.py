@@ -28,3 +28,7 @@ def embed(text):
     words = tokenize(text)
     counts = Counter(words)
     return [counts[word] for word in vocabulary]
+
+# 5. Cosine similarity
+def cosine_similarity(a, b):
+    dot = sum(x * y for x, y in zip(a, b))
