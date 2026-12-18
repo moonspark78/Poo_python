@@ -21,3 +21,8 @@ chunks = split_text(text)
 # 5. Retrieve relevant chunks
 def retrieve(question, k=3):
     q_vector = model.encode([question])[0]
+
+    scores = chunk_vectors @ q_vector / (
+        np.linalg.norm(chunk_vectors, axis=1)
+        * np.linalg.norm(q_vector)
+    )
