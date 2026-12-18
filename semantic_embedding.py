@@ -15,3 +15,9 @@ documents = [
 # 2. Tokenization
 def tokenize(text):
     return re.findall(r"\b\w+\b", text.lower())
+
+
+# 3. Build vocabulary
+vocabulary = sorted(set(
+    word for doc in documents for word in tokenize(doc)
+))
