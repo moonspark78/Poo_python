@@ -8,3 +8,12 @@ model = SentenceTransformer("all-MiniLM-L6-v2")
 # 2. Load document
 with open("document.txt", "r", encoding="utf-8") as file:
     text = file.read()
+    
+# 3. Split document into chunks
+def split_text(text, chunk_size=500):
+    return [
+        text[i:i + chunk_size]
+        for i in range(0, len(text), chunk_size)
+    ]
+
+chunks = split_text(text)
