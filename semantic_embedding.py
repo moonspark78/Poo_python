@@ -37,3 +37,6 @@ def cosine_similarity(a, b):
     if norm_a == 0 or norm_b == 0:
         return 0
     return dot / (norm_a * norm_b)
+
+# 6. Generate document embeddings
+document_vectors = [embed(doc) for doc in documents]
