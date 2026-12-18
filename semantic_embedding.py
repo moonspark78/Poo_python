@@ -26,3 +26,5 @@ vocabulary = sorted(set(
 # 4. Generate simple embeddings (Bag of Words)
 def embed(text):
     words = tokenize(text)
+    counts = Counter(words)
+    return [counts[word] for word in vocabulary]
