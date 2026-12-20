@@ -39,3 +39,15 @@ def predict_next(context, model):
     words = list(candidates.keys())
     probabilities = softmax(candidates)
     return random.choices(words, weights=probabilities)[0]
+
+
+def generate(prompt, model, max_tokens=15):
+    result = tokenize(prompt)
+    for _ in range(max_tokens):
+        next_token = predict_next(" ".join(result), model)
+        if next_token is None or next_token == "<END>":
+            break
+        result.append(next_token)
+    return " ".join(result)
+
+model = build_model(corpus)
