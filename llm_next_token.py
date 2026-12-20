@@ -51,3 +51,12 @@ def generate(prompt, model, max_tokens=15):
     return " ".join(result)
 
 model = build_model(corpus)
+
+prompt = "artificial intelligence"
+generated = generate(prompt, model)
+
+print("Prompt:", prompt)
+print("Generated text:", generated)
+print("Vocabulary size:", len(set(
+    word for sentence in corpus for word in tokenize(sentence)
+)))
