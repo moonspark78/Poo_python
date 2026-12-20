@@ -22,3 +22,11 @@ def build_model(sentences):
         for i in range(len(tokens) - 1):
             model[tokens[i]][tokens[i + 1]] += 1
     return model
+
+def softmax(counts, temperature=1.0):
+    values = list(counts.values())
+    maximum = max(values)
+    logits = [(v - maximum) / temperature for v in values]
+    exps = [math.exp(x) for x in logits]
+    total = sum(exps)
+    return [x / total for x in exps]
