@@ -30,3 +30,12 @@ def softmax(counts, temperature=1.0):
     exps = [math.exp(x) for x in logits]
     total = sum(exps)
     return [x / total for x in exps]
+
+def predict_next(context, model):
+    token = tokenize(context)[-1] if context else "<START>"
+    candidates = model.get(token)
+    if not candidates:
+        return None
+    words = list(candidates.keys())
+    probabilities = softmax(candidates)
+    return random.choices(words, weights=probabilities)[0]
