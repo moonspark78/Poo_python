@@ -13,3 +13,8 @@ corpus = [
 
 def tokenize(text):
     return text.lower().split()
+
+def build_model(sentences):
+    model = defaultdict(Counter)
+    for sentence in sentences:
+        tokens = tokenize(sentence)
