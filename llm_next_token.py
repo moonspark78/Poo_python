@@ -10,3 +10,6 @@ corpus = [
     "language models predict the next token",
     "deep learning powers modern artificial intelligence"
 ]
+
+def tokenize(text):
+    return text.lower().split()
