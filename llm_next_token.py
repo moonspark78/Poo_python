@@ -18,3 +18,7 @@ def build_model(sentences):
     model = defaultdict(Counter)
     for sentence in sentences:
         tokens = tokenize(sentence)
+        tokens = ["<START>"] + tokens + ["<END>"]
+        for i in range(len(tokens) - 1):
+            model[tokens[i]][tokens[i + 1]] += 1
+    return model
