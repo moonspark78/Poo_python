@@ -6,4 +6,7 @@ corpus = [
     "artificial intelligence is transforming technology",
     "artificial intelligence uses machine learning",
     "machine learning uses data to make predictions",
+    "large language models generate human language",
+    "language models predict the next token",
+    "deep learning powers modern artificial intelligence"
 ]
