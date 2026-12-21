@@ -8,3 +8,9 @@ MODEL = "nomic-embed-text"
 
 INPUT_FILE = "songs.csv"
 OUTPUT_FILE = "embeddings.json"
+
+def generate_embedding(text):
+    payload = {
+        "model": MODEL,
+        "input": text
+    }
