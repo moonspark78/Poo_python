@@ -40,3 +40,14 @@ def main():
             )
 
             vector = generate_embedding(text)
+            
+            embeddings.append({
+                "title": song["title"],
+                "artist": song["artist"],
+                "embedding": vector
+            })
+
+            print(f"Embedded: {song['title']}")
+
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
+        json.dump(embeddings, file, ensure_ascii=False)
