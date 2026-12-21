@@ -31,3 +31,12 @@ def main():
 
     with open(INPUT_FILE, "r", encoding="utf-8") as file:
         songs = csv.DictReader(file)
+        
+        for song in songs:
+            text = (
+                f"{song['title']} by {song['artist']}. "
+                f"Genre: {song['genre']}. "
+                f"Description: {song['description']}"
+            )
+
+            vector = generate_embedding(text)
