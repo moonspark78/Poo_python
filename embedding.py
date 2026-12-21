@@ -19,3 +19,8 @@ def generate_embedding(text):
         data=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type": "application/json"}
     )
+    
+    with urllib.request.urlopen(request) as response:
+        result = json.loads(response.read())
+
+    return result["embeddings"][0]
