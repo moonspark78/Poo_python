@@ -51,3 +51,5 @@ def main():
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
         json.dump(embeddings, file, ensure_ascii=False)
+        
+    print(f"Saved {len(embeddings)} embeddings.")
