@@ -24,3 +24,10 @@ def generate_embedding(text):
         result = json.loads(response.read())
 
     return result["embeddings"][0]
+
+
+def main():
+    embeddings = []
+
+    with open(INPUT_FILE, "r", encoding="utf-8") as file:
+        songs = csv.DictReader(file)
