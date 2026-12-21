@@ -53,3 +53,6 @@ def main():
         json.dump(embeddings, file, ensure_ascii=False)
         
     print(f"Saved {len(embeddings)} embeddings.")
+    
+if __name__ == "__main__":
+    main()
