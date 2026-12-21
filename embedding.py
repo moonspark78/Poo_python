@@ -14,3 +14,8 @@ def generate_embedding(text):
         "model": MODEL,
         "input": text
     }
+    request = urllib.request.Request(
+        OLLAMA_URL,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"}
+    )
