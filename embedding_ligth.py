@@ -8,3 +8,9 @@ def tokenize(text):
 def compute_idf(documents):
     total = len(documents)
     vocabulary = set(word for doc in documents for word in doc)
+    return {
+        word: math.log((total + 1) / (
+            sum(word in doc for doc in documents) + 1
+        )) + 1
+        for word in vocabulary
+    }
