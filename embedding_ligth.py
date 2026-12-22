@@ -19,3 +19,7 @@ def embed(text, idf):
     words = tokenize(text)
     counts = Counter(words)
     total = max(len(words), 1)
+    return {
+        word: (count / total) * idf.get(word, 0)
+        for word, count in counts.items()
+    }
