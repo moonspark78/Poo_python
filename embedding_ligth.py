@@ -14,3 +14,8 @@ def compute_idf(documents):
         )) + 1
         for word in vocabulary
     }
+    
+def embed(text, idf):
+    words = tokenize(text)
+    counts = Counter(words)
+    total = max(len(words), 1)
