@@ -34,3 +34,28 @@ def cosine_similarity(vector_a, vector_b):
     if norm_a == 0 or norm_b == 0:
         return 0.0
     return dot / (norm_a * norm_b)
+
+documents = [
+    "Python is used for machine learning",
+    "Artificial intelligence uses neural networks",
+    "Python is a programming language",
+    "Machine learning analyzes large datasets"
+]
+
+tokenized = [tokenize(doc) for doc in documents]
+idf = compute_idf(tokenized)
+embeddings = [embed(doc, idf) for doc in documents]
+
+query = "Python machine learning"
+query_embedding = embed(query, idf)
+
+results = [
+    (doc, cosine_similarity(query_embedding, vector))
+    for doc, vector in zip(documents, embeddings)
+]
+
+results.sort(key=lambda item: item[1], reverse=True)
+
+print("Semantic search results:")
+for document, score in results:
+    print(f"{score:.4f} | {document}")
