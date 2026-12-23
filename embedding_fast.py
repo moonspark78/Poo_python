@@ -2,3 +2,10 @@ import math
 import re
 from collections import Counter
 
+def tokenize(text):
+    return re.findall(r"\b\w+\b", text.lower())
+
+def build_vocabulary(documents):
+    return sorted(set(
+        word for doc in documents for word in tokenize(doc)
+    ))
