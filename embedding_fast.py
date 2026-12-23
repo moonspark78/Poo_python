@@ -13,3 +13,5 @@ def build_vocabulary(documents):
 def embed(text, vocabulary):
     words = Counter(tokenize(text))
     vector = [words[word] for word in vocabulary]
+    norm = math.sqrt(sum(x * x for x in vector))
+    return [x / norm for x in vector] if norm else vector
