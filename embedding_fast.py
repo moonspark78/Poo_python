@@ -25,3 +25,9 @@ documents = [
     "Football basketball and sports",
     "Python programming and software development"
 ]
+
+vocabulary = build_vocabulary(documents)
+embeddings = [embed(doc, vocabulary) for doc in documents]
+
+query = "artificial intelligence and machine learning"
+query_embedding = embed(query, vocabulary)
