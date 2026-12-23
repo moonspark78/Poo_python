@@ -15,3 +15,6 @@ def embed(text, vocabulary):
     vector = [words[word] for word in vocabulary]
     norm = math.sqrt(sum(x * x for x in vector))
     return [x / norm for x in vector] if norm else vector
+
+def cosine_similarity(a, b):
+    return sum(x * y for x, y in zip(a, b))
