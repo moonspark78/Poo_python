@@ -18,3 +18,10 @@ def embed(text, vocabulary):
 
 def cosine_similarity(a, b):
     return sum(x * y for x, y in zip(a, b))
+
+documents = [
+    "Python machine learning artificial intelligence",
+    "Deep learning neural networks and AI",
+    "Football basketball and sports",
+    "Python programming and software development"
+]
