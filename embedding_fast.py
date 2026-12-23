@@ -9,3 +9,7 @@ def build_vocabulary(documents):
     return sorted(set(
         word for doc in documents for word in tokenize(doc)
     ))
+    
+def embed(text, vocabulary):
+    words = Counter(tokenize(text))
+    vector = [words[word] for word in vocabulary]
