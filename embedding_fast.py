@@ -56,3 +56,6 @@ def main():
     vocabulary = build_vocabulary(documents)
     embeddings = [embed(doc, vocabulary) for doc in documents]
 
+    query = "artificial intelligence and machine learning"
+    query_embedding = embed(query, vocabulary)
+
