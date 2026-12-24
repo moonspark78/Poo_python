@@ -64,3 +64,6 @@ def main():
         for doc, vector in zip(documents, embeddings)
     ]
 
+    results.sort(reverse=True)
+
+ 
