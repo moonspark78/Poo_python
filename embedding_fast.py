@@ -66,4 +66,8 @@ def main():
 
     results.sort(reverse=True)
 
+    print("Query:", query)
+    print("\nMost similar documents:")
  
+     for score, document in results:
+        print(f"{score:.3f} - {document}")
