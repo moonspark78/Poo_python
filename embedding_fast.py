@@ -44,3 +44,12 @@ print("\nMost similar documents:")
 
 for score, document in results:
     print(f"{score:.3f} - {document}")
+    
+def main():
+    documents = [
+        "Python machine learning artificial intelligence",
+        "Deep learning neural networks and AI",
+        "Football basketball and sports",
+        "Python programming and software development"
+    ]
+
