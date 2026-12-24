@@ -53,3 +53,6 @@ def main():
         "Python programming and software development"
     ]
 
+    vocabulary = build_vocabulary(documents)
+    embeddings = [embed(doc, vocabulary) for doc in documents]
+
