@@ -59,3 +59,8 @@ def main():
     query = "artificial intelligence and machine learning"
     query_embedding = embed(query, vocabulary)
 
+    results = [
+        (cosine_similarity(query_embedding, vector), doc)
+        for doc, vector in zip(documents, embeddings)
+    ]
+
