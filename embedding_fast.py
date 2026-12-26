@@ -68,6 +68,6 @@ def main():
 
     print("Query:", query)
     print("\nMost similar documents:")
- 
-     for score, document in results:
+
+    for score, document in results:
         print(f"{score:.3f} - {document}")
