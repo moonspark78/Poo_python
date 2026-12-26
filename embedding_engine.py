@@ -28,3 +28,12 @@ def search(query, documents, k=3):
                for doc in documents]
     return sorted(results, key=lambda x: x[1], reverse=True)[:k]
 
+if __name__ == "__main__":
+    documents = ["Machine learning with Python",
+                 "Deep learning and neural networks",
+                 "Python software development",
+                 "Artificial intelligence and embeddings"]
+    for document, score in search("Python machine learning", documents):
+        print(f"{score:.4f} | {document}")
+        
+        
