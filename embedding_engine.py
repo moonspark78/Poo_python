@@ -22,3 +22,9 @@ def embed(text):
 def cosine_similarity(a, b):
     return sum(x * y for x, y in zip(a, b))
 
+def search(query, documents, k=3):
+    query_vector = embed(query)
+    results = [(doc, cosine_similarity(query_vector, embed(doc)))
+               for doc in documents]
+    return sorted(results, key=lambda x: x[1], reverse=True)[:k]
+
