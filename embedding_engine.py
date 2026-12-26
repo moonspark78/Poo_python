@@ -10,3 +10,12 @@ def word_embedding(word):
     digest = hashlib.sha512(word.encode()).digest()
     return [(value / 127.5) - 1 for value in digest]
 
+def embed(text):
+    tokens = tokenize(text)
+    vector = [0.0] * DIMENSION
+    for token in tokens:
+        for i, value in enumerate(word_embedding(token)):
+            vector[i] += value
+    norm = math.sqrt(sum(x * x for x in vector))
+    return [x / norm for x in vector] if norm else vector
+
