@@ -17,3 +17,7 @@ def softmax(logits, temperature=1.0):
     exp_values = [math.exp((x - maximum) / temperature) for x in logits]
     total = sum(exp_values)
     return [value / total for value in exp_values]
+
+def predict_next(token, temperature=1.0):
+    logits = LOGITS.get(token, [0.0] * len(VOCAB))
+    return softmax(logits, temperature)
