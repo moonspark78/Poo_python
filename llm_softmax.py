@@ -24,3 +24,12 @@ def predict_next(token, temperature=1.0):
 
 def sample_token(probabilities):
     return random.choices(VOCAB, weights=probabilities, k=1)[0]
+
+
+def generate(prompt, steps=5, temperature=0.8):
+    tokens = prompt.split()
+    for _ in range(steps):
+        probabilities = predict_next(tokens[-1], temperature)
+        tokens.append(sample_token(probabilities))
+    return " ".join(tokens)
+
