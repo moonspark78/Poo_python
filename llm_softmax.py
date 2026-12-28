@@ -9,3 +9,11 @@ LOGITS = {
     "un": [0.1, 0.3, 0.2, 0.1, 5.2],
     "assistant": [4.1, 0.2, 0.1, 0.3, 0.2]
 }
+
+def softmax(logits, temperature=1.0):
+    if temperature <= 0:
+        raise ValueError("Temperature must be positive")
+    maximum = max(logits)
+    exp_values = [math.exp((x - maximum) / temperature) for x in logits]
+    total = sum(exp_values)
+    return [value / total for value in exp_values]
