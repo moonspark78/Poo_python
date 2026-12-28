@@ -21,3 +21,6 @@ def softmax(logits, temperature=1.0):
 def predict_next(token, temperature=1.0):
     logits = LOGITS.get(token, [0.0] * len(VOCAB))
     return softmax(logits, temperature)
+
+def sample_token(probabilities):
+    return random.choices(VOCAB, weights=probabilities, k=1)[0]
