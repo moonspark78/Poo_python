@@ -33,3 +33,9 @@ def generate(prompt, steps=5, temperature=0.8):
         tokens.append(sample_token(probabilities))
     return " ".join(tokens)
 
+if __name__ == "__main__":
+    probs = predict_next("bonjour")
+    print(dict(zip(VOCAB, probs)))
+    print(generate("bonjour"))
+    
+    
