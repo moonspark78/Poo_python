@@ -33,3 +33,8 @@ def generate(model, prompt, max_tokens=20):
         words.append(word)
     return " ".join(words)
 
+
+
+model = train(tokens)
+random.seed(42)
+
