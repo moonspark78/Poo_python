@@ -24,3 +24,12 @@ def predict(model, context):
         return None
     return random.choices(list(candidates), weights=list(candidates.values()))[0]
 
+def generate(model, prompt, max_tokens=20):
+    words = tokenize(prompt)
+    for _ in range(max_tokens):
+        word = predict(model, words)
+        if word is None:
+            break
+        words.append(word)
+    return " ".join(words)
+
