@@ -18,3 +18,9 @@ def train(tokens):
         model[(a, b)][c] += 1
     return model
 
+def predict(model, context):
+    candidates = model.get(tuple(context[-2:]))
+    if not candidates:
+        return None
+    return random.choices(list(candidates), weights=list(candidates.values()))[0]
+
