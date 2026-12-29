@@ -38,3 +38,7 @@ def generate(model, prompt, max_tokens=20):
 model = train(tokens)
 random.seed(42)
 
+if __name__ == "__main__":
+    print(generate(model, "the language"))
+    
+    
