@@ -35,3 +35,6 @@ class MiniLanguageModel:
 model = MiniLanguageModel()
 for sentence in ["AI learns patterns from data", "AI learns language", "language models predict tokens"]:
     model.train(sentence)
+    
+print(model.generate("AI"))
+
