@@ -16,4 +16,10 @@ class MiniLanguageModel:
         for current, following in zip(tokens, tokens[1:]):
             self.transitions[current][following] += 1
             
-            
+    def predict(self, token):
+        counts = self.transitions[token]
+        if not counts:
+            return "<eos>"
+        words, weights = zip(*counts.items())
+        return random.choices(words, weights=weights, k=1)[0]
+    
