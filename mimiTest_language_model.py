@@ -22,4 +22,12 @@ class MiniLanguageModel:
             return "<eos>"
         words, weights = zip(*counts.items())
         return random.choices(words, weights=weights, k=1)[0]
-    
+
+    def generate(self, prompt="", max_tokens=15):
+        words = tokenize(prompt)
+        for _ in range(max_tokens):
+            token = self.predict(words[-1] if words else "<bos>")
+            if token == "<eos>":
+                break
+            words.append(token)
+        return " ".join(words)
