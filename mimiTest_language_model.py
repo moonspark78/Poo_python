@@ -31,3 +31,7 @@ class MiniLanguageModel:
                 break
             words.append(token)
         return " ".join(words)
+    
+model = MiniLanguageModel()
+for sentence in ["AI learns patterns from data", "AI learns language", "language models predict tokens"]:
+    model.train(sentence)
