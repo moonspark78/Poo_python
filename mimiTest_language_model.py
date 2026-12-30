@@ -10,3 +10,10 @@ class MiniLanguageModel:
         self.transitions = defaultdict(Counter)
         self.vocab = set()
         
+    def train(self, text):
+        tokens = ["<bos>"] + tokenize(text) + ["<eos>"]
+        self.vocab.update(tokens[1:])
+        for current, following in zip(tokens, tokens[1:]):
+            self.transitions[current][following] += 1
+            
+            
